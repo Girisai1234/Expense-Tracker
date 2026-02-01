@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+}
+
+window.onload = function() {
+    if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+    }
+}
+</script>
+
+<body class="auth-page">
+
+    <!-- Animated Background Shapes -->
+    <div class="auth-bg-shape auth-shape1"></div>
+    <div class="auth-bg-shape auth-shape2"></div>
+    <!-- NAVBAR -->
+    <button class="btn btn-primary" onclick="toggleDarkMode()">🌙</button>
+    <!-- Login Card -->
+    <div class="auth-container">
+        <h2>Welcome Back</h2>
+        <p style="color:#777; margin-bottom:20px;">Login to manage your expenses</p>
+
+        {% if error %}
+            <p style="color:red; margin-bottom:10px;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="input-container">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+
+            <div class="input-container">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <label style="text-align:left; display:block; font-size:14px; margin-bottom:15px;">
+                <input type="checkbox" name="remember"> Remember me
+            </label>
+
+            <button type="submit" class="auth-btn">Login</button>
+        </form>
+
+        <a href="/register" style="margin-top:15px;">Don’t have an account? Create one</a>
+    </div>
+
+</body>
+</html>
+
+
+

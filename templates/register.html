@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <!-- Background Shapes -->
+    <div class="auth-bg-shape auth-shape1"></div>
+    <div class="auth-bg-shape auth-shape2"></div>
+
+    <div class="auth-container">
+        <h2>📝 Create Account</h2>
+
+        {% if error %}
+            <p style="color:#e74c3c; font-size:14px; margin-bottom:10px;">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <form method="POST" onsubmit="return validateForm()">
+
+            <div class="input-container">
+                <input 
+                    type="text" 
+                    name="username" 
+                    id="username"
+                    placeholder="Username (min 8 characters)" 
+                    required
+                >
+                <small id="userHint" style="color:#888;"></small>
+            </div>
+
+            <div class="input-container">
+                <input 
+                    type="password" 
+                    name="password" 
+                    id="password"
+                    placeholder="Password (Start with Capital & include number)" 
+                    required
+                >
+                <small id="passHint" style="color:#888;"></small>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                🚀 Register
+            </button>
+        </form>
+
+        <p style="font-size:13px; color:#666; margin-top:15px; text-align:center;">
+            Password must start with a capital letter and contain at least one number.
+        </p>
+
+        <a href="/login" style="margin-top:15px; display:block; text-align:center;">
+            Already have an account? Login
+        </a>
+    </div>
+
+<script>
+function validateForm() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    let valid = true;
+
+    // Username validation
+    if (username.length < 8) {
+        document.getElementById("userHint").innerText = "❌ Username must be at least 8 characters";
+        valid = false;
+    } else {
+        document.getElementById("userHint").innerText = "✅ Username looks good";
+    }
+
+    // Password rules:
+    // Start with capital, min 8 chars, at least one number
+    const passwordRegex = /^[A-Z].*\d.*$/;
+
+    if (password.length < 8) {
+        document.getElementById("passHint").innerText = "❌ Password must be at least 8 characters";
+        valid = false;
+    } 
+    else if (!passwordRegex.test(password)) {
+        document.getElementById("passHint").innerText = "❌ Must start with capital & include number";
+        valid = false;
+    } 
+    else {
+        document.getElementById("passHint").innerText = "✅ Strong password";
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

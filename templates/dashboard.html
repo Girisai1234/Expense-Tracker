@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="app-page">
+
+<!-- Dark Mode Button -->
+<button class="btn btn-primary" onclick="toggleDarkMode()" style="position:fixed; top:15px; right:15px;">🌙</button>
+
+<!-- Animated Background -->
+<div class="app-bg-shape app-shape1"></div>
+<div class="app-bg-shape app-shape2"></div>
+<div class="app-bg-shape app-shape3"></div>
+
+<div class="container">
+
+    <!-- NAVBAR -->
+    <div class="navbar" style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>📊 Expense Dashboard</h2>
+        <div>
+            Logged in as <b>{{ username }}</b> |
+            <a href="/logout" class="btn btn-primary">Logout</a>
+        </div>
+    </div>
+
+    <!-- TOP STATS -->
+    <div class="card-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:20px; margin-bottom:25px;">
+
+        <div class="card" style="background:#4a90e2; color:white;">
+            <h4>Total Spent</h4>
+            <h2>₹ {{ total_expenses }}</h2>
+        </div>
+
+        <div class="card" style="background:#27ae60; color:white;">
+            <h4>This Month</h4>
+            <h2>₹ {{ month_total }}</h2>
+        </div>
+
+        <div class="card" style="background:#f39c12; color:white;">
+            <h4>Top Category</h4>
+            <h2>{{ top_category }}</h2>
+        </div>
+
+    </div>
+
+    <!-- CATEGORY TOTALS -->
+    <div class="card-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:20px; margin-bottom:30px;">
+        <div class="card" style="background:#4a90e2; color:white;">
+            <h4>Food</h4>
+            <h2>₹ {{ food_total }}</h2>
+        </div>
+
+        <div class="card" style="background:#f39c12; color:white;">
+            <h4>Travel</h4>
+            <h2>₹ {{ travel_total }}</h2>
+        </div>
+
+        <div class="card" style="background:#e74c3c; color:white;">
+            <h4>Bills</h4>
+            <h2>₹ {{ bills_total }}</h2>
+        </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="card">
+        <h3>📊 Category-wise Expenses</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>🥧 Category Distribution</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>📈 Monthly Expenses Trend</h3>
+        <canvas id="monthlyChart"></canvas>
+    </div>
+
+    <!-- FOOTER NAV -->
+    <div class="navbar" style="justify-content:center; gap:20px;">
+        <a href="/" class="btn btn-primary">🏠 Home</a>
+        <a href="/expenses" class="btn btn-primary">💸 Expenses</a>
+        <a href="/export" class="btn btn-primary">📤 Export</a>
+    </div>
+
+</div>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+}
+
+if (localStorage.getItem("darkMode") === "true") {
+    document.body.classList.add("dark-mode");
+}
+
+const categories = {{ categories | tojson }};
+const amounts = {{ amounts | tojson }};
+const monthLabels = {{ month_labels | tojson }};
+const monthValues = {{ month_values | tojson }};
+
+new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+        labels: categories,
+        datasets: [{
+            label: 'Expenses by Category',
+            data: amounts
+        }]
+    }
+});
+
+new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+        labels: categories,
+        datasets: [{
+            data: amounts
+        }]
+    }
+});
+
+new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: {
+        labels: monthLabels,
+        datasets: [{
+            label: 'Monthly Expenses',
+            data: monthValues,
+            tension: 0.3
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

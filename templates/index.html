@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home | Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+}
+
+window.onload = function() {
+    if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+    }
+}
+</script>
+
+<body class="app-page">
+
+<!-- Animated App Background -->
+<div class="app-bg-shape app-shape1"></div>
+<div class="app-bg-shape app-shape2"></div>
+<div class="app-bg-shape app-shape3"></div>
+
+<!-- NAVBAR -->
+ <button class="btn btn-primary" onclick="toggleDarkMode()">🌙</button>
+
+<div class="navbar">
+    <a href="/" class="btn btn-primary">🏠 Home</a>
+    <a href="/expenses" class="btn btn-primary">📄 Expenses</a>
+    <a href="/dashboard" class="btn btn-primary">📊 Dashboard</a>
+    <a href="/export" class="btn btn-primary">⬇️ Export</a>
+    <a href="/logout" class="btn btn-primary" style="float:right;">Logout</a>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Add New Expense</h1>
+        <p style="color:#666; margin-bottom:20px;">
+            Track your daily spending and manage your budget efficiently.
+        </p>
+
+        <form action="/add" method="POST">
+
+            <div class="expense-form-grid">
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" name="description" placeholder="Eg: Grocery, Cab fare" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" step="0.01" name="amount" placeholder="Eg: 250.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button type="submit" class="auth-btn expense-submit-btn">
+                        ➕ Add Expense
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+
+

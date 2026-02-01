@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Expenses | Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+}
+
+window.onload = function() {
+    if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+    }
+}
+</script>
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    const filter = this.value.toLowerCase();
+    const rows = document.querySelectorAll("table tbody tr");
+
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+});
+</script>
+
+<body class="app-page">
+
+<!-- Animated App Background -->
+<div class="app-bg-shape app-shape1"></div>
+<div class="app-bg-shape app-shape2"></div>
+<div class="app-bg-shape app-shape3"></div>
+
+<!-- NAVBAR -->
+ <button class="btn btn-primary" onclick="toggleDarkMode()">🌙</button>
+
+<div class="navbar">
+    <a href="/" class="btn btn-primary">🏠 Home</a>
+    <a href="/expenses" class="btn btn-primary">📄 Expenses</a>
+    <a href="/dashboard" class="btn btn-primary">📊 Dashboard</a>
+    <a href="/export" class="btn btn-primary">⬇️ Export</a>
+    <a href="/logout" class="btn btn-primary" style="float:right;">Logout</a>
+</div>
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍 Search by category or description...">
+</div>
+
+<div class="expense-filters">
+    <input type="text" id="searchInput" placeholder="🔍 Search description...">
+
+    <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Bills">Bills</option>
+        <option value="Rent">Rent</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Others">Others</option>
+    </select>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h1>All Expenses</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for e in expenses %}
+                <tr>
+                    <td>{{ e[0] }}</td>
+                    <td>{{ e[1] }}</td>
+                    <td>{{ e[2] }}</td>
+                    <td>{{ e[3] }}</td>
+                    <td>{{ e[4] }}</td>
+                    <td>
+                        <form action="/delete/{{ e[0] }}" method="POST" style="margin:0;">
+                            <button type="submit" class="auth-btn" style="padding:6px 10px; font-size:13px; background:#e74c3c;">
+                                🗑 Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+<script>
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+
+searchInput.addEventListener("keyup", filterTable);
+categoryFilter.addEventListener("change", filterTable);
+
+function filterTable() {
+    const search = searchInput.value.toLowerCase();
+    const category = categoryFilter.value;
+    const rows = document.querySelectorAll("tbody tr");
+
+    rows.forEach(row => {
+        const desc = row.children[2].innerText.toLowerCase();
+        const cat = row.children[1].innerText;
+
+        const matchSearch = desc.includes(search);
+        const matchCategory = category === "" || cat === category;
+
+        row.style.display = (matchSearch && matchCategory) ? "" : "none";
+    });
+}
+</script>
+
+
+
